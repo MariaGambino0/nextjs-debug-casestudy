@@ -10,26 +10,14 @@ export default function MembersPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const controller = new AbortController();
     setLoading(true);
 
-    fetch(`/api/members?q=${encodeURIComponent(query)}`, {
-      signal: controller.signal,
-    })
+    fetch(`/api/members?q=${encodeURIComponent(query)}`)
       .then((response) => response.json())
       .then((data: { members: Member[] }) => {
         setMembers(data.members);
         setLoading(false);
-      })
-      .catch((error: unknown) => {
-        // Aborting is expected on every keystroke, so it is not an error.
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        throw error;
       });
-
-    // Cancelling the in-flight request is what guarantees a slow answer to an
-    // old query can never overwrite the answer to the query on screen.
-    return () => controller.abort();
   }, [query]);
 
   return (
