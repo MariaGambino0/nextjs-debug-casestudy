@@ -46,3 +46,7 @@ next-env.d.ts
 
 # local tooling
 .claude/
+
+# rigenerati da next dev
+AGENTS.md
+CLAUDE.md
