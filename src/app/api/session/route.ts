@@ -5,8 +5,6 @@ export async function GET() {
   await new Promise((resolve) => setTimeout(resolve, 900));
 
   return NextResponse.json({
-    name: "Maria",
-    email: "maria@example.com",
-    plan: "Team",
+    user: { name: "Maria", email: "maria@example.com", plan: "Team" },
   });
 }
