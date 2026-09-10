@@ -1,11 +1,5 @@
-"use client";
-
 import { useState } from "react";
 
-/**
- * Holds local state, so it has to be a Client Component. Without the
- * "use client" directive above, `next build` fails outright.
- */
 export function InviteForm() {
   const [email, setEmail] = useState("");
   const [invited, setInvited] = useState<string[]>([]);
