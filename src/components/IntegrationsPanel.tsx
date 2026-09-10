@@ -1,11 +1,8 @@
 "use client";
 
-/**
- * Whether the webhook is configured is decided on the server and handed down
- * as a plain boolean. A Client Component cannot read a server-only variable,
- * and the secret itself never needs to reach the browser.
- */
-export function IntegrationsPanel({ configured }: { configured: boolean }) {
+export function IntegrationsPanel() {
+  const configured = Boolean(process.env.INTEGRATIONS_WEBHOOK_URL);
+
   return (
     <div className="rounded-xl border border-black/10 p-5 dark:border-white/15">
       <h2 className="text-sm font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
