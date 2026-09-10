@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const INTERVALS = [
   { label: "every 2s", ms: 2000 },
@@ -8,28 +8,42 @@ const INTERVALS = [
   { label: "every 15s", ms: 15000 },
 ];
 
+type Snapshot = { depth: number; at: string };
+
 export function QueueMonitor() {
   const [intervalMs, setIntervalMs] = useState(INTERVALS[1].ms);
-  const [depth, setDepth] = useState<number | null>(null);
+  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [refreshCount, setRefreshCount] = useState(0);
 
-  const load = useCallback(async () => {
-    const response = await fetch("/api/queue", { cache: "no-store" });
-    const data = await response.json();
-
-    setDepth(data.depth);
-    setRefreshCount((count) => count + 1);
-  }, []);
-
   useEffect(() => {
+    let active = true;
+
+    // Defined inside the effect so it closes over this run's `active` flag,
+    // and so state is only ever set from the promise callback.
+    const load = () =>
+      fetch("/api/queue", { cache: "no-store" })
+        .then((response) => response.json())
+        .then((data: Snapshot) => {
+          if (!active) return;
+          setSnapshot(data);
+          setRefreshCount((count) => count + 1);
+        })
+        .catch(() => {
+          // A transient failure is not worth surfacing: the next tick retries.
+        });
+
     void load();
 
     // `intervalMs` is a dependency: when the user picks a different rate the
     // old timer is cleared and a new one is created. Leaving it out is the
     // classic stale-closure bug — the timer keeps the rate it was born with.
     const id = setInterval(() => void load(), intervalMs);
-    return () => clearInterval(id);
-  }, [intervalMs, load]);
+
+    return () => {
+      active = false;
+      clearInterval(id);
+    };
+  }, [intervalMs]);
 
   return (
     <div className="rounded-xl border border-black/10 p-5 dark:border-white/15">
@@ -52,7 +66,9 @@ export function QueueMonitor() {
         </select>
       </div>
 
-      <p className="mt-3 font-mono text-4xl tabular-nums">{depth ?? "—"}</p>
+      <p className="mt-3 font-mono text-4xl tabular-nums">
+        {snapshot?.depth ?? "—"}
+      </p>
 
       <p className="mt-2 text-sm text-black/50 dark:text-white/50">
         refreshed {refreshCount} {refreshCount === 1 ? "time" : "times"}

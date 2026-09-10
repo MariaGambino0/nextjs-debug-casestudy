@@ -4,23 +4,20 @@ import { useEffect, useState } from "react";
 
 import type { Member } from "@/lib/team";
 
+type Result = { query: string; members: Member[] };
+
 export default function MembersPage() {
   const [query, setQuery] = useState("");
-  const [members, setMembers] = useState<Member[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [result, setResult] = useState<Result | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
 
     fetch(`/api/members?q=${encodeURIComponent(query)}`, {
       signal: controller.signal,
     })
       .then((response) => response.json())
-      .then((data: { members: Member[] }) => {
-        setMembers(data.members);
-        setLoading(false);
-      })
+      .then((data: Result) => setResult(data))
       .catch((error: unknown) => {
         // Aborting is expected on every keystroke, so it is not an error.
         if (error instanceof DOMException && error.name === "AbortError") return;
@@ -31,6 +28,12 @@ export default function MembersPage() {
     // old query can never overwrite the answer to the query on screen.
     return () => controller.abort();
   }, [query]);
+
+  // Derived, not stored: we are loading whenever the results on screen belong
+  // to a different query than the one in the box. No extra state, no setState
+  // in the effect body.
+  const loading = result === null || result.query !== query;
+  const members = result?.members ?? [];
 
   return (
     <>
