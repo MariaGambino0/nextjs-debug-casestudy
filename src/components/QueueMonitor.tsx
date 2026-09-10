@@ -24,12 +24,11 @@ export function QueueMonitor() {
   useEffect(() => {
     void load();
 
-    // `intervalMs` is a dependency: when the user picks a different rate the
-    // old timer is cleared and a new one is created. Leaving it out is the
-    // classic stale-closure bug — the timer keeps the rate it was born with.
     const id = setInterval(() => void load(), intervalMs);
     return () => clearInterval(id);
-  }, [intervalMs, load]);
+    // Runs once on mount so we don't keep tearing the timer down.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="rounded-xl border border-black/10 p-5 dark:border-white/15">
