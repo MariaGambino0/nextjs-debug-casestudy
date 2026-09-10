@@ -17,6 +17,8 @@ npm run build    # every fix keeps the build green
 
 No API keys, no external services, no database. It runs offline.
 
+![Dashboard](./docs/case-study-1-dashboard.png)
+
 ## The six bugs
 
 | # | Symptom the client reports | What it actually is |
@@ -53,6 +55,30 @@ git checkout bug/2    # then npm run dev and type "ada" quickly in the search bo
 `/api/members` answers one-character queries in 1200ms and longer ones in 120ms. That is deliberate: it
 makes bug #2 reproducible on a fast local machine instead of only on a bad connection. Timing bugs that
 you cannot reproduce on demand are the ones that stay in production for months.
+
+## The app
+
+| | |
+|---|---|
+| ![Members](./docs/case-study-2-members.png) | ![Profile](./docs/case-study-3-profile.png) |
+| Members — search, where bug #2 lives | Profile — session-dependent, bug #4 |
+
+![Settings](./docs/case-study-4-settings.png)
+
+Settings — the webhook status (bug #5) and the invite form (bug #6).
+
+## Verified, not assumed
+
+Every claim in `CASE-STUDY.md` was checked against the running app, not reasoned about:
+
+- **bug/2** — typing `a`, `d`, `a` shows `ada` in the box and all **10** members in the list. On `main`,
+  the same keystrokes show **1**.
+- **bug/5** — with `INTEGRATIONS_WEBHOOK_URL` set, the panel still reads *Not configured*. On `main`,
+  the same variable turns it green.
+- **bug/4** — `/profile` renders, then dies with `TypeError: Cannot read properties of undefined
+  (reading 'name')`.
+- **bug/6** — `npm run build` exits non-zero with the Server Component error.
+- **main** — `npm run build` and `npm run lint` are both clean, and the console is silent on every page.
 
 ## Stack
 
