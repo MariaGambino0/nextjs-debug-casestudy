@@ -83,3 +83,7 @@ Every claim in `CASE-STUDY.md` was checked against the running app, not reasoned
 ## Stack
 
 Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · no runtime dependencies beyond those.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Read it, run it, reuse it.
