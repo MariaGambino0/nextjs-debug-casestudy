@@ -1,0 +1,31 @@
+# Every fix in this case study has to keep the production build green.
+# This is what checks it.
+#
+# Only main is built. The bug-N tags are deliberately broken states, kept so
+# the bugs can be reproduced, and they are not meant to pass.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build

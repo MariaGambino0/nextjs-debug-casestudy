@@ -1,5 +1,7 @@
 # Team Console — a Next.js debugging case study
 
+[![build](https://github.com/MariaGambino0/nextjs-debug-casestudy/actions/workflows/build.yml/badge.svg)](https://github.com/MariaGambino0/nextjs-debug-casestudy/actions/workflows/build.yml)
+
 A small but complete Next.js 16 app (App Router, React 19, TypeScript, Tailwind 4) that exists for one
 reason: to show **how I diagnose and fix real bugs**, not just that I can.
 
