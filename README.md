@@ -2,6 +2,8 @@
 
 [![build](https://github.com/MariaGambino0/nextjs-debug-casestudy/actions/workflows/build.yml/badge.svg)](https://github.com/MariaGambino0/nextjs-debug-casestudy/actions/workflows/build.yml)
 
+**[Try it live →](https://nextjs-debug-casestudy.vercel.app)** — `main`, with all six fixes applied.
+
 A small but complete Next.js 16 app (App Router, React 19, TypeScript, Tailwind 4) that exists for one
 reason: to show **how I diagnose and fix real bugs**, not just that I can.
 
@@ -17,7 +19,8 @@ npm run dev      # http://localhost:3000
 npm run build    # every fix keeps the build green
 ```
 
-No API keys, no external services, no database. It runs offline.
+No API keys, no external services, no database. It runs offline — and it is also
+deployed, so you can click through it before cloning anything.
 
 ![Dashboard](./docs/case-study-1-dashboard.png)
 
